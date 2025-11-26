@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior Design - DreamScape Realty</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #5C4B37;
+            line-height: 1.6;
+            background: #F8F4E9;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #8B6B4D;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        .navbar {
+            background: rgba(248, 244, 233, 0.95);
+            box-shadow: 0 2px 15px rgba(139, 107, 77, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        
+        .navbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+         .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #727616;
+    }
+    
+    .logo span {
+      color: #000000;
+    }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            margin: 0 15px;
+            font-weight: 500;
+            color: #5C4B37;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #D4AF37;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: #FFF9E6;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(139, 107, 77, 0.15);
+            z-index: 1;
+            border-radius: 4px;
+            overflow: hidden;
+            border-top: 3px solid #D4AF37;
+        }
+        
+        .dropdown-content a {
+            display: block;
+            padding: 12px 16px;
+            margin: 0;
+            color: #5C4B37;
+            transition: background 0.3s;
+        }
+        
+        .dropdown-content a:hover {
+            background: #F8F4E9;
+            color: #D4AF37;
+        }
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #D4AF37 0%, #BF9B30 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .menu-icon {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .menu-icon .bar {
+            width: 25px;
+            height: 3px;
+            background: #8B6B4D;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        /* Hero Section */
+        .interior-hero {
+            height: 80vh;
+            position: relative;
+            margin-top: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background: linear-gradient(rgba(92, 75, 55, 0.7), rgba(92, 75, 55, 0.7)), url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 40px;
+            background: rgba(139, 107, 77, 0.85);
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #F8F4E9;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #D4AF37 0%, #BF9B30 100%);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* Interior Services Section */
+        .interior-services {
+            padding: 100px 0;
+            background: #FFF9E6;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: #8B6B4D;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #D4AF37;
+        }
+        
+        .section-title p {
+            max-width: 700px;
+            margin: 30px auto 0;
+            font-size: 1.1rem;
+            color: #5C4B37;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(139, 107, 77, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-image {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #8B6B4D;
+        }
+        
+        .service-content p {
+            margin-bottom: 20px;
+            color: #5C4B37;
+        }
+        
+        .service-link {
+            display: inline-block;
+            color: #D4AF37;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .service-link:hover {
+            color: #8B6B4D;
+        }
+        
+        /* Portfolio Section */
+        .portfolio {
+            padding: 100px 0;
+            background: #F8F4E9;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+            box-shadow: 0 10px 25px rgba(139, 107, 77, 0.1);
+            cursor: pointer;
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(92, 75, 55, 0.8) 0%, rgba(92, 75, 55, 0.2) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-overlay h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .portfolio-overlay p {
+            color: #F8F4E9;
+        }
+        
+        /* Process Section */
+        .process {
+            padding: 100px 0;
+            background: #FFF9E6;
+        }
+        
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(139, 107, 77, 0.1);
+        }
+        
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #D4AF37;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .step h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #8B6B4D;
+        }
+        
+        .step p {
+            color: #5C4B37;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(rgba(92, 75, 55, 0.9), rgba(92, 75, 55, 0.9)), url('https://images.unsplash.com/photo-1616137422495-1e9e46e2aa77?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            color: #F8F4E9;
+        }
+        
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        /* Modal Gallery */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow: hidden;
+        }
+        
+        .modal-content {
+            position: relative;
+            margin: auto;
+            padding: 0;
+            width: 100%;
+            max-width: 1200px;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-image {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .close:hover {
+            color: #D4AF37;
+        }
+        
+        .gallery-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 16px;
+            transition: 0.3s;
+            user-select: none;
+        }
+        
+        .gallery-control:hover {
+            color: #D4AF37;
+        }
+        
+        .prev {
+            left: 30px;
+        }
+        
+        .next {
+            right: 30px;
+        }
+        
+        .image-info {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #FFF9E6;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(139, 107, 77, 0.1);
+            }
+            
+            .menu-icon {
+                display: flex;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .gallery-control {
+                font-size: 30px;
+            }
+            
+            .prev {
+                left: 10px;
+            }
+            
+            .next {
+                right: 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .cta-content h2 {
+                font-size: 2.2rem;
+            }
+            
+            .gallery-control {
+                font-size: 24px;
+                padding: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 22px;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .cta-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .close {
+                top: 10px;
+                right: 15px;
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="logo">Dream<span>Scape</span></a>
+            <nav class="nav-links" id="navLinks">
+                <a href="test2.html">Home</a>
+                <a href="test2.html">About Us</a>
+              
+                <a href="projects.html">Projects</a>
+                <a href="projects.html">Amenities</a>
+                <a href="/contact-us">Contact Us</a>
+            </nav>
+            <a href="/enquire" class="cta-button">Enquire Now</a>
+            <div class="menu-icon" onclick="toggleMenu()">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Interior Hero Section -->
+    <section class="interior-hero">
+        <div class="hero-content">
+            <h1>Exquisite Interior Design</h1>
+            <p>Transform your space with our premium interior design services tailored to your unique style and needs</p>
+            <a href="#services" class="hero-btn">Explore Our Services</a>
+        </div>
+    </section>
+
+    <!-- Interior Services Section -->
+    <section class="interior-services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Interior Design Services</h2>
+                <p>We offer comprehensive interior design solutions to create spaces that reflect your personality and enhance your lifestyle</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" alt="Residential Design">
+                    </div>
+                    <div class="service-content">
+                        <h3>Residential Design</h3>
+                        <p>Create your dream home with our customized residential interior design services that balance aesthetics with functionality.</p>
+                        <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" alt="Commercial Design">
+                    </div>
+                    <div class="service-content">
+                        <h3>Commercial Design</h3>
+                        <p>Transform your workspace with innovative commercial interior designs that boost productivity and reflect your brand identity.</p>
+                        <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" alt="Custom Furniture">
+                    </div>
+                    <div class="service-content">
+                        <h3>Custom Furniture</h3>
+                        <p>Elevate your space with bespoke furniture pieces designed specifically for your needs and aesthetic preferences.</p>
+                        <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Interior Portfolio</h2>
+                <p>Explore our curated collection of interior design projects that showcase our creativity and attention to detail</p>
+            </div>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item" onclick="openModal(0)">
+                    <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" alt="Modern Living Room">
+                    <div class="portfolio-overlay">
+                        <h3>Modern Living Room</h3>
+                        <p>Contemporary design with minimalist aesthetics</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" onclick="openModal(1)">
+                    <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" alt="Luxury Bedroom">
+                    <div class="portfolio-overlay">
+                        <h3>Luxury Bedroom</h3>
+                        <p>Elegant retreat with premium finishes</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" onclick="openModal(2)">
+                    <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" alt="Contemporary Kitchen">
+                    <div class="portfolio-overlay">
+                        <h3>Contemporary Kitchen</h3>
+                        <p>Functional design with stylish elements</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" onclick="openModal(3)">
+                    <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" alt="Home Office">
+                    <div class="portfolio-overlay">
+                        <h3>Home Office</h3>
+                        <p>Productive workspace with elegant design</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" onclick="openModal(4)">
+                    <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" alt="Luxury Bathroom">
+                    <div class="portfolio-overlay">
+                        <h3>Luxury Bathroom</h3>
+                        <p>Spa-like retreat with premium fixtures</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" onclick="openModal(5)">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" alt="Dining Area">
+                    <div class="portfolio-overlay">
+                        <h3>Elegant Dining Area</h3>
+                        <p>Sophisticated space for entertaining guests</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" onclick="openModal(6)">
+                    <img src="https://images.unsplash.com/photo-1598928636135-d146006ff4be?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" alt="Minimalist Interior">
+                    <div class="portfolio-overlay">
+                        <h3>Minimalist Interior</h3>
+                        <p>Clean lines and functional design</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" onclick="openModal(5)">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" alt="Dining Area">
+                    <div class="portfolio-overlay">
+                        <h3>Elegant Dining Area</h3>
+                        <p>Sophisticated space for entertaining guests</p>
+                    </div>
+                </div>
+                
+               
+    </section>
+
+    <!-- Modal Gallery -->
+    <div id="galleryModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <span class="gallery-control prev" onclick="plusSlides(-1)">&#10094;</span>
+            <span class="gallery-control next" onclick="plusSlides(1)">&#10095;</span>
+            <img class="modal-image" id="modalImage" src="" alt="">
+            <div class="image-info" id="imageInfo"></div>
+        </div>
+    </div>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Design Process</h2>
+                <p>We follow a structured approach to ensure your interior design project is completed to perfection</p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Consultation</h3>
+                    <p>We begin with understanding your vision, requirements, and budget to create a tailored design plan.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Concept Development</h3>
+                    <p>Our designers create mood boards, layouts, and 3D visualizations to bring your ideas to life.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Implementation</h3>
+                    <p>We manage the entire execution process, ensuring quality and attention to every detail.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Reveal & Enjoy</h3>
+                    <p>Experience the transformation of your space and enjoy your newly designed environment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Space?</h2>
+                <p>Contact us today to schedule a consultation with our interior design experts and begin your journey to a beautifully designed space</p>
+            
+                <a href="/contact" class="hero-btn">Get Started Today</a>
+                  <p>Copyright © 2025 | All Rights reserved By DreamScope Limited</p>
+             <p>Designed and Developed By Niranjan</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById("navLinks");
+            nav.classList.toggle("active");
+        }
+        
+        // Add scroll event to change navbar style
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Gallery Modal functionality
+        const galleryImages = [
+            {
+                src: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80",
+                title: "Modern Living Room",
+                description: "Contemporary design with minimalist aesthetics"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80",
+                title: "Luxury Bedroom",
+                description: "Elegant retreat with premium finishes"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1554995207-c18c203602cb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80",
+                title: "Contemporary Kitchen",
+                description: "Functional design with stylish elements"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80",
+                title: "Home Office",
+                description: "Productive workspace with elegant design"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1615873968403-89e068629265?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80",
+                title: "Luxury Bathroom",
+                description: "Spa-like retreat with premium fixtures"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80",
+                title: "Elegant Dining Area",
+                description: "Sophisticated space for entertaining guests"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1598928636135-d146006ff4be?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80",
+                title: "Minimalist Interior",
+                description: "Clean lines and functional design"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1631889992022-7cf37f3e7fcd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80",
+                title: "Cozy Reading Nook",
+                description: "Comfortable space for relaxation"
+            }
+        ];
+        
+        let currentSlide = 0;
+        
+        function openModal(index) {
+            currentSlide = index;
+            document.getElementById("galleryModal").style.display = "block";
+            showSlide(currentSlide);
+            document.body.style.overflow = "hidden"; // Prevent scrolling when modal is open
+        }
+        
+        function closeModal() {
+            document.getElementById("galleryModal").style.display = "none";
+            document.body.style.overflow = "auto"; // Re-enable scrolling
+        }
+        
+        function plusSlides(n) {
+            showSlide(currentSlide += n);
+        }
+        
+        function showSlide(n) {
+            if (n >= galleryImages.length) { currentSlide = 0; }
+            if (n < 0) { currentSlide = galleryImages.length - 1; }
+            
+            const modalImage = document.getElementById("modalImage");
+            const imageInfo = document.getElementById("imageInfo");
+            
+            modalImage.src = galleryImages[currentSlide].src;
+            imageInfo.innerHTML = `<h3>${galleryImages[currentSlide].title}</h3><p>${galleryImages[currentSlide].description}</p>`;
+        }
+        
+        // Close modal when clicking outside the image
+        window.onclick = function(event) {
+            const modal = document.getElementById("galleryModal");
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (document.getElementById("galleryModal").style.display === "block") {
+                if (event.key === "Escape") {
+                    closeModal();
+                } else if (event.key === "ArrowLeft") {
+                    plusSlides(-1);
+                } else if (event.key === "ArrowRight") {
+                    plusSlides(1);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
